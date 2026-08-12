@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistik — ISWARA | TPS 3R Sapuh Jagat</title>
+  <meta name="description" content="Laporan dan statistik operasional pengelolaan sampah TPS 3R Sapuh Jagat." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    .stats-metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .big-metric-card {
+      background: white;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .big-metric-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .big-metric-card:hover::before { transform: scaleX(1); }
+    .big-metric-card:hover { box-shadow: var(--shadow-md); }
+    .bmc-label { font-size: 0.75rem; font-weight: 500; color: var(--neutral-400); text-transform: uppercase; letter-spacing: 0.08em; }
+    .bmc-value { font-size: 2rem; font-weight: 800; line-height: 1.1; tabular-nums: true; }
+    .bmc-sub { font-size: 0.8125rem; color: var(--neutral-500); }
+    .bmc-up { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; color: var(--green); }
+    .bmc-down { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 600; color: var(--brand); }
+    .donut-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (max-width: 1024px) {
+      .stats-metric-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .stats-metric-grid { grid-template-columns: 1fr; }
+      .stats-page-grid { grid-template-columns: 1fr !important; }
+      .donut-section { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-inner white-solid">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-wrap">
+        <img src="/assets/images/logo.png" alt="ISWARA Logo" />
+      </div>
+      <span class="nav-brand-name">ISWARA</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link active">Statistik</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="artikel.html" class="nav-link">Artikel</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn-login">
+        Login
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+      </a>
+    </div>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link active">Statistik</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="artikel.html" class="nav-link">Artikel</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-hero" style="padding-bottom:2rem;">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="background:var(--neutral-100);border:1px solid var(--neutral-200);margin-bottom:1rem;">
+        <span class="dot"></span> Laporan & Statistik
+      </div>
+      <h1 class="reveal reveal-delay-1" style="margin-bottom:0.75rem;">Statistik Operasional</h1>
+      <p class="reveal reveal-delay-2" style="color:var(--neutral-500);max-width:600px;margin:0 auto 1.5rem;">
+        Data kinerja pengelolaan sampah TPS 3R Sapuh Jagat — transparan, akuntabel, dan real-time.
+      </p>
+    </div>
+
+    <!-- Date range & controls -->
+    <div class="flex items-center gap-3 justify-center flex-wrap reveal reveal-delay-3">
+      <div style="display:flex;align-items:center;gap:0.625rem;padding:0.5rem 1rem;background:white;border:1px solid var(--neutral-200);border-radius:10px;font-size:0.8125rem;font-weight:600;color:var(--neutral-700);box-shadow:var(--shadow-sm);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        1 Jan 2026 — 12 Agt 2026
+      </div>
+      <div class="period-toggle">
+        <button class="period-btn" data-period="daily">Harian</button>
+        <button class="period-btn" data-period="weekly">Mingguan</button>
+        <button class="period-btn active" data-period="monthly">Bulanan</button>
+      </div>
+      <button style="display:flex;align-items:center;gap:6px;padding:0.5rem 1rem;background:var(--brand);color:white;border:none;border-radius:10px;font-size:0.8125rem;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(210,30,30,0.25);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        Unduh PDF
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== TOP METRIC CARDS ========== -->
+<section style="padding: 3rem 0;">
+  <div class="container">
+    <div class="stats-metric-grid">
+      <div class="big-metric-card reveal">
+        <div class="bmc-label">Sampah Terangkut</div>
+        <div class="bmc-value text-green" data-countup="382.400">382.400</div>
+        <div class="bmc-sub">kg total (Jan–Agt 2026)</div>
+        <div class="bmc-up">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          +8.2% vs tahun lalu
+        </div>
+      </div>
+      <div class="big-metric-card reveal reveal-delay-1">
+        <div class="bmc-label">Tingkat Pengolahan</div>
+        <div class="bmc-value text-green" data-countup="73%">73%</div>
+        <div class="bmc-sub">tidak berakhir di TPA</div>
+        <div class="bmc-up">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          +5.1% vs tahun lalu
+        </div>
+      </div>
+      <div class="big-metric-card reveal reveal-delay-2">
+        <div class="bmc-label">Kompos Diproduksi</div>
+        <div class="bmc-value" data-countup="30.720">30.720</div>
+        <div class="bmc-sub">kg kompos dihasilkan</div>
+        <div class="bmc-up">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          +12.4% vs tahun lalu
+        </div>
+      </div>
+      <div class="big-metric-card reveal">
+        <div class="bmc-label">Tingkat Pembayaran</div>
+        <div class="bmc-value text-green" data-countup="88%">88%</div>
+        <div class="bmc-sub">warga lunas iuran</div>
+        <div class="bmc-up">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          +3.7% vs tahun lalu
+        </div>
+      </div>
+      <div class="big-metric-card reveal reveal-delay-1">
+        <div class="bmc-label">Penyelesaian Keluhan</div>
+        <div class="bmc-value text-green" data-countup="92%">92%</div>
+        <div class="bmc-sub">keluhan berhasil diselesaikan</div>
+        <div class="bmc-up">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          Rata-rata 1.8 hari respons
+        </div>
+      </div>
+      <div class="big-metric-card reveal reveal-delay-2">
+        <div class="bmc-label">Nilai Transaksi Bank Sampah</div>
+        <div class="bmc-value" data-countup="Rp 67,2 jt">Rp 67,2 jt</div>
+        <div class="bmc-sub">total Jan–Agt 2026</div>
+        <div class="bmc-up">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          +15.3% vs tahun lalu
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== MAIN CHARTS ========== -->
+<section class="section">
+  <div class="container">
+    <div class="stats-page-grid" style="display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start;">
+      <!-- Bar Chart -->
+      <div class="chart-container reveal">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Tren Pengelolaan Sampah</div>
+            <div class="chart-subtitle">12 Bulan Terakhir (dalam Kg)</div>
+          </div>
+          <div class="chart-controls">
+            <div class="period-toggle">
+              <button class="period-btn" data-period="daily">Harian</button>
+              <button class="period-btn" data-period="weekly">Mingguan</button>
+              <button class="period-btn active" data-period="monthly">Bulanan</button>
+            </div>
+            <div class="pct-badge">
+              <span class="dot"></span>
+              <span class="pct-badge-val">73% Sampah Diolah</span>
+            </div>
+          </div>
+        </div>
+        <div style="height:340px;">
+          <canvas id="wasteChart"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="flex items-center gap-2"><span class="legend-dot" style="background:#288C64;"></span> Sampah masuk</div>
+          <div class="flex items-center gap-2"><span class="legend-dot" style="background:#D21E1E;"></span> Residu ke TPA</div>
+        </div>
+      </div>
+
+      <!-- Donut Chart -->
+      <div class="chart-container reveal reveal-delay-1">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Komposisi Sampah</div>
+            <div class="chart-subtitle">Distribusi jenis sampah masuk</div>
+          </div>
+        </div>
+        <div style="height:220px;display:flex;align-items:center;justify-content:center;">
+          <canvas id="donutChart"></canvas>
+        </div>
+        <div class="donut-legend" style="margin-top:1.25rem;">
+          <div class="donut-legend-item">
+            <div class="donut-legend-dot" style="background:#288C64;"></div>
+            <span class="donut-legend-label">Organik</span>
+            <span class="donut-legend-val">48%</span>
+          </div>
+          <div class="donut-legend-item">
+            <div class="donut-legend-dot" style="background:#3B82F6;"></div>
+            <span class="donut-legend-label">Anorganik</span>
+            <span class="donut-legend-val">25%</span>
+          </div>
+          <div class="donut-legend-item">
+            <div class="donut-legend-dot" style="background:#F59E0B;"></div>
+            <span class="donut-legend-label">Plastik</span>
+            <span class="donut-legend-val">15%</span>
+          </div>
+          <div class="donut-legend-item">
+            <div class="donut-legend-dot" style="background:#8B5CF6;"></div>
+            <span class="donut-legend-label">Kertas/Kardus</span>
+            <span class="donut-legend-val">8%</span>
+          </div>
+          <div class="donut-legend-item">
+            <div class="donut-legend-dot" style="background:#D21E1E;"></div>
+            <span class="donut-legend-label">Residu</span>
+            <span class="donut-legend-val">4%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== BANJAR PERFORMANCE + COMPLAINTS TABLE ========== -->
+<section class="section" style="background:var(--neutral-50);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start;" class="stats-page-grid">
+      <!-- Banjar Performance -->
+      <div class="chart-container reveal">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Kinerja per Banjar</div>
+            <div class="chart-subtitle">Tingkat pembayaran iuran</div>
+          </div>
+        </div>
+        <div class="perf-bar-wrap" style="margin-top:0.5rem;">
+          <div class="perf-row">
+            <span class="perf-label">Br. Dalem</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" data-pct="98"></div></div>
+            <span class="perf-pct">98%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Gulingan Kaja</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" data-pct="96"></div></div>
+            <span class="perf-pct">96%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Gulingan Kelod</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" data-pct="94"></div></div>
+            <span class="perf-pct">94%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Celuk</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" data-pct="93"></div></div>
+            <span class="perf-pct">93%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Umah Anyar</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" data-pct="91"></div></div>
+            <span class="perf-pct">91%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Sema</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" data-pct="90"></div></div>
+            <span class="perf-pct">90%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Tengah</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" data-pct="89"></div></div>
+            <span class="perf-pct" style="color:var(--green);">89%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Pasekan</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" style="background:linear-gradient(90deg,#F59E0B,#FBD070);" data-pct="85"></div></div>
+            <span class="perf-pct" style="color:#B45309;">85%</span>
+          </div>
+          <div class="perf-row">
+            <span class="perf-label">Br. Kawan</span>
+            <div class="perf-bar-bg"><div class="perf-bar-fill" style="background:linear-gradient(90deg,#D21E1E,#ef7070);" data-pct="78"></div></div>
+            <span class="perf-pct" style="color:#D21E1E;">78%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complaints Table -->
+      <div class="chart-container reveal reveal-delay-1">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Rekap Keluhan Bulanan</div>
+            <div class="chart-subtitle">Januari – Agustus 2026</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th>Masuk</th>
+                <th>Selesai</th>
+                <th>Status</th>
+                <th>Rata-rata Respons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:600;">Januari 2026</td>
+                <td>14</td>
+                <td>14</td>
+                <td><span class="status-badge status-good">● Sangat Baik</span></td>
+                <td>1.2 hari</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">Februari 2026</td>
+                <td>11</td>
+                <td>10</td>
+                <td><span class="status-badge status-good">● Baik</span></td>
+                <td>1.5 hari</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">Maret 2026</td>
+                <td>18</td>
+                <td>17</td>
+                <td><span class="status-badge status-good">● Baik</span></td>
+                <td>1.8 hari</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">April 2026</td>
+                <td>9</td>
+                <td>9</td>
+                <td><span class="status-badge status-good">● Sangat Baik</span></td>
+                <td>0.9 hari</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">Mei 2026</td>
+                <td>22</td>
+                <td>19</td>
+                <td><span class="status-badge status-ok">● Cukup</span></td>
+                <td>2.3 hari</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">Juni 2026</td>
+                <td>16</td>
+                <td>15</td>
+                <td><span class="status-badge status-good">● Baik</span></td>
+                <td>1.6 hari</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">Juli 2026</td>
+                <td>13</td>
+                <td>13</td>
+                <td><span class="status-badge status-good">● Sangat Baik</span></td>
+                <td>1.1 hari</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">Agustus 2026</td>
+                <td>8</td>
+                <td>7</td>
+                <td><span class="status-badge status-good">● Baik</span></td>
+                <td>1.4 hari</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="logo-wrap"><img src="/assets/images/logo.png" alt="ISWARA Logo" /></div>
+        <span class="footer-brand-name">Iswara</span>
+      </div>
+      <p class="footer-desc">Sistem Informasi & Operasional Pengelolaan Sampah TPS 3R Sapuh Jagat Desa Adat Gulingan, Mengwi, Badung.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Navigasi</div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="peta.html">Peta Layanan</a>
+        <a href="statistik.html">Statistik</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="artikel.html">Artikel</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Kontak</div>
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Br. Dalem, Desa Adat Gulingan, Mengwi, Badung, Bali</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>info@tps3r-sapuhjagat.id</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 ISWARA — TPS 3R Sapuh Jagat Gulingan. Dibangun oleh Intercode.id</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+const PERIOD_DATA = {
+  monthly: {
+    labels: ['Sep','Okt','Nov','Des','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt'],
+    incoming: [44500,46200,43800,47000,45600,48200,46800,49100,47500,50200,48700,47200],
+    residual: [12100,12500,11900,12800,12300,13000,12600,13200,12800,13500,13100,12700]
+  },
+  weekly: {
+    labels: ['Mg 1','Mg 2','Mg 3','Mg 4','Mg 5','Mg 6','Mg 7','Mg 8'],
+    incoming: [11200,11800,11500,12000,11700,12100,11900,12300],
+    residual: [3000,3200,3100,3250,3180,3270,3200,3350]
+  },
+  daily: {
+    labels: ['Sn','Sl','Rb','Km','Jm','Sb','Mg','Sn','Sl','Rb','Km','Jm','Sb','Mg'],
+    incoming: [1600,1750,1680,1720,1800,0,0,1640,1790,1710,1760,1820,0,0],
+    residual:  [430, 475, 455, 465, 490,0,0, 445, 485, 462, 478, 495,0,0]
+  }
+};
+
+const currentPeriod = { value: 'monthly' };
+const ctx = document.getElementById('wasteChart').getContext('2d');
+const wasteChart = new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: PERIOD_DATA.monthly.labels,
+    datasets: [
+      { label:'Sampah Masuk', data:PERIOD_DATA.monthly.incoming, backgroundColor:'#288C64', borderRadius:4, maxBarThickness:24 },
+      { label:'Residu ke TPA', data:PERIOD_DATA.monthly.residual, backgroundColor:'#D21E1E', borderRadius:4, maxBarThickness:24 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode:'index', intersect:false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor:'white', titleColor:'#737373', bodyColor:'#171717',
+        borderColor:'#E5E5E5', borderWidth:1, padding:12, cornerRadius:10,
+        callbacks: { label(ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString('id-ID') + ' kg'; } }
+      }
+    },
+    scales: {
+      x: { grid:{display:false}, ticks:{font:{size:11},color:'#9ca3af'}, border:{display:false} },
+      y: { grid:{color:'#f0f0f0'}, ticks:{font:{size:10},color:'#9ca3af',callback:v=>v>=1000?(v/1000).toFixed(0)+'k':v}, border:{display:false} }
+    }
+  }
+});
+
+// Donut chart
+const dCtx = document.getElementById('donutChart').getContext('2d');
+new Chart(dCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Organik','Anorganik','Plastik','Kertas/Kardus','Residu'],
+    datasets: [{
+      data: [48,25,15,8,4],
+      backgroundColor: ['#288C64','#3B82F6','#F59E0B','#8B5CF6','#D21E1E'],
+      borderWidth: 2,
+      borderColor: 'white',
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { display:false },
+      tooltip: {
+        backgroundColor:'white', titleColor:'#737373', bodyColor:'#171717',
+        borderColor:'#E5E5E5', borderWidth:1, padding:12, cornerRadius:10,
+        callbacks: { label(ctx) { return ' ' + ctx.label + ': ' + ctx.raw + '%'; } }
+      }
+    }
+  }
+});
+
+initPeriodToggle(wasteChart, PERIOD_DATA, currentPeriod);
+</script>
+</body>
+</html>

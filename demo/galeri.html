@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri — ISWARA | TPS 3R Sapuh Jagat</title>
+  <meta name="description" content="Galeri dokumentasi kegiatan pengelolaan sampah TPS 3R Sapuh Jagat Desa Gulingan." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-inner transparent" data-transparent="true">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-wrap">
+        <img src="/assets/images/logo.png" alt="ISWARA Logo" />
+      </div>
+      <span class="nav-brand-name">ISWARA</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link">Statistik</a>
+      <a href="galeri.html" class="nav-link active">Galeri</a>
+      <a href="artikel.html" class="nav-link">Artikel</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn-login">
+        Login
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+      </a>
+    </div>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link">Statistik</a>
+      <a href="galeri.html" class="nav-link active">Galeri</a>
+      <a href="artikel.html" class="nav-link">Artikel</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<div style="
+  min-height: 45vh;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #0f0f0f 0%, #1a0a0a 60%, var(--neutral-50) 100%);
+  padding-bottom: 3rem;
+">
+  <!-- Background images collage -->
+  <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;opacity:0.3;z-index:0;">
+    <img src="/assets/images/galeri-asset/galeri_1.webp" style="width:100%;height:100%;object-fit:cover;" alt="" />
+    <img src="/assets/images/galeri-asset/Image.webp" style="width:100%;height:100%;object-fit:cover;" alt="" />
+    <img src="/assets/images/galeri-asset/Image-4.webp" style="width:100%;height:100%;object-fit:cover;" alt="" />
+    <img src="/assets/images/galeri-asset/Image-6.webp" style="width:100%;height:100%;object-fit:cover;" alt="" />
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.4) 0%,rgba(15,6,6,0.85) 100%);z-index:1;"></div>
+
+  <div class="container" style="position:relative;z-index:2;padding-top:8rem;">
+    <div class="reveal">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:9999px;font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.8);margin-bottom:1rem;backdrop-filter:blur(8px);">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--brand);"></span>
+        Dokumentasi Kegiatan
+      </div>
+    </div>
+    <h1 class="reveal reveal-delay-1" style="color:white;font-size:clamp(2rem,5vw,3.5rem);margin-bottom:0.75rem;">Galeri Foto</h1>
+    <p class="reveal reveal-delay-2" style="color:rgba(255,255,255,0.65);max-width:560px;font-size:1rem;line-height:1.7;">
+      Potret kegiatan pengelolaan sampah dan kebersamaan warga di lingkungan ISWARA.
+    </p>
+  </div>
+</div>
+
+<!-- ========== FILTER & SEARCH ========== -->
+<section style="background:white;border-bottom:1px solid var(--neutral-100);padding:1.25rem 0;position:sticky;top:0;z-index:90;box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div class="gallery-filter-bar">
+        <button class="filter-btn active" data-cat="Semua">Semua</button>
+        <button class="filter-btn" data-cat="Operasional TPS 3R">Operasional TPS 3R</button>
+        <button class="filter-btn" data-cat="Pengolahan Kompos">Pengolahan Kompos</button>
+        <button class="filter-btn" data-cat="Bank Sampah">Bank Sampah</button>
+        <button class="filter-btn" data-cat="Edukasi Warga">Edukasi Warga</button>
+        <button class="filter-btn" data-cat="Jadwal Sampah">Jadwal Sampah</button>
+      </div>
+      <div class="search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="gallery-search" placeholder="Cari foto..." />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY GRID ========== -->
+<section class="section">
+  <div class="container">
+    <div id="gallery-container" class="gallery-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== LIGHTBOX ========== -->
+<div class="lightbox-overlay" id="lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightbox-close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-info">
+      <h3 id="lightbox-title"></h3>
+      <span id="lightbox-cat"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="logo-wrap"><img src="/assets/images/logo.png" alt="ISWARA Logo" /></div>
+        <span class="footer-brand-name">Iswara</span>
+      </div>
+      <p class="footer-desc">Sistem Informasi & Operasional Pengelolaan Sampah TPS 3R Sapuh Jagat Desa Adat Gulingan, Mengwi, Badung.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Navigasi</div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="peta.html">Peta Layanan</a>
+        <a href="statistik.html">Statistik</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="artikel.html">Artikel</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Kontak</div>
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Br. Dalem, Desa Adat Gulingan, Mengwi, Badung, Bali</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>info@tps3r-sapuhjagat.id</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 ISWARA — TPS 3R Sapuh Jagat Gulingan. Dibangun oleh Intercode.id</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const GALLERY_ITEMS = [
+  { id:1,  title:'Pemisahan Sampah Organik & Anorganik',         category:'Operasional TPS 3R',  date:'15 Juli 2026',   image:'/assets/images/galeri-asset/galeri_1.webp' },
+  { id:2,  title:'Proses Pencacahan Sampah Organik',              category:'Pengolahan Kompos',   date:'14 Juli 2026',   image:'/assets/images/galeri-asset/galeri_2.webp' },
+  { id:3,  title:'Sosialisasi Pemilahan Sampah Rumah Tangga',     category:'Edukasi Warga',       date:'10 Juli 2026',   image:'/assets/images/galeri-asset/Image.webp' },
+  { id:4,  title:'Armada Pengangkutan Sampah Banjar',             category:'Operasional TPS 3R',  date:'08 Juli 2026',   image:'/assets/images/galeri-asset/Image-1.webp' },
+  { id:5,  title:'Penyetoran Sampah Anorganik Bank Sampah',       category:'Bank Sampah',         date:'05 Juli 2026',   image:'/assets/images/galeri-asset/Image-2.webp' },
+  { id:6,  title:'Pengemasan Kompos Siap Pakai',                  category:'Pengolahan Kompos',   date:'01 Juli 2026',   image:'/assets/images/galeri-asset/Image-3.webp' },
+  { id:7,  title:'Gotong Royong Kebersihan Lingkungan',           category:'Edukasi Warga',       date:'28 Juni 2026',   image:'/assets/images/galeri-asset/Image-4.webp' },
+  { id:8,  title:'Pengepakan Sampah Plastik Daur Ulang',          category:'Operasional TPS 3R',  date:'24 Juni 2026',   image:'/assets/images/galeri-asset/Image-5.webp' },
+  { id:9,  title:'Monitoring & Evaluasi bersama Prajuru Adat',    category:'Operasional TPS 3R',  date:'20 Juni 2026',   image:'/assets/images/galeri-asset/Image-6.webp' },
+  { id:10, title:'Jadwal Pengangkutan Sampah Hari Senin',         category:'Jadwal Sampah',       date:'12 Agt 2026',    image:'/assets/images/galeri-asset/jadwal sampah senin.webp' },
+  { id:11, title:'Jadwal Pengangkutan Sampah Hari Rabu',          category:'Jadwal Sampah',       date:'12 Agt 2026',    image:'/assets/images/galeri-asset/jadwal sampah rabu.webp' },
+  { id:12, title:'Jadwal Pengangkutan Sampah Hari Minggu',        category:'Jadwal Sampah',       date:'12 Agt 2026',    image:'/assets/images/galeri-asset/jadwal sampah minggu.webp' },
+  { id:13, title:'Jadwal Pengangkutan Senin, Rabu & Jumat',       category:'Jadwal Sampah',       date:'12 Agt 2026',    image:'/assets/images/galeri-asset/jadwal sampah senin rabu jumat.webp' },
+  { id:14, title:'Jadwal Pengangkutan Selasa, Kamis, Sabtu & Minggu', category:'Jadwal Sampah',   date:'12 Agt 2026',    image:'/assets/images/galeri-asset/jadwal sampah selasa kamis sabtu minggu.webp' },
+];
+
+initGalleryFilter(GALLERY_ITEMS);
+</script>
+</body>
+</html>

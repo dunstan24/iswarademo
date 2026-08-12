@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISWARA — Beranda | TPS 3R Sapuh Jagat Gulingan</title>
+  <meta name="description" content="Platform digital terpadu untuk pengelolaan sampah TPS 3R Sapuh Jagat Desa Gulingan, Mengwi, Badung, Bali." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="icon" href="/favicon.ico" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-inner transparent" data-transparent="true">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-wrap">
+        <img src="/assets/images/logo.png" alt="ISWARA Logo" />
+      </div>
+      <span class="nav-brand-name">ISWARA</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link">Statistik</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="artikel.html" class="nav-link">Artikel</a>
+    </div>
+
+    <div class="nav-cta">
+      <a href="#" class="btn-login">
+        Login
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+      </a>
+    </div>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="index.html" class="nav-link active">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link">Statistik</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="artikel.html" class="nav-link">Artikel</a>
+      <hr style="border-color:var(--neutral-100);margin:4px 0">
+      <a href="#" class="btn-login" style="justify-content:center;border-radius:12px;">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero-section">
+  <div class="hero-content">
+    <div class="hero-brand-label reveal">ISWARA</div>
+    <h1 class="reveal reveal-delay-1">TPS 3R Sapuh Jagat</h1>
+    <a href="#" class="hero-location reveal reveal-delay-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      Desa Gulingan, Mengwi, Badung, Bali
+    </a>
+    <p class="hero-desc reveal reveal-delay-3">
+      Platform digital untuk mengelola layanan persampahan, memantau operasional TPS 3R, dan menyediakan informasi layanan yang transparan bagi masyarakat serta pemerintah.
+    </p>
+    <div class="hero-cta reveal reveal-delay-4">
+      <a href="peta.html" class="btn btn-primary">
+        Lihat Peta Layanan
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="statistik.html" class="btn btn-secondary">Lihat Statistik</a>
+    </div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="container" style="position:relative;z-index:10;margin-bottom:-1rem;">
+    <div class="grid grid-4" style="gap:1.5rem;">
+      <div class="metric-card reveal">
+        <div class="mc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="mc-label">Penerima Manfaat</div>
+        <div class="mc-value" data-countup="1.284" style="color:var(--neutral-900)">1.284</div>
+        <div class="mc-sub">Penerima Manfaat Terlayani</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-1">
+        <div class="mc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
+        </div>
+        <div class="mc-label">Daur Ulang</div>
+        <div class="mc-value" data-countup="73%" style="color:var(--green)">73%</div>
+        <div class="mc-sub">Sampah Teralihkan dari TPA</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-2">
+        <div class="mc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="mc-label">Ticketing</div>
+        <div class="mc-value" data-countup="92%" style="color:var(--green)">92%</div>
+        <div class="mc-sub">Penyelesaian Keluhan</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-3">
+        <div class="mc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+        </div>
+        <div class="mc-label">Cakupan</div>
+        <div class="mc-value" data-countup="9" style="color:var(--neutral-900)">9</div>
+        <div class="mc-sub">Wilayah Banjar Terlayani</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PETA CAKUPAN ========== -->
+<section class="section" id="peta">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:2.5rem;">
+      <div class="section-label" style="margin-bottom:1rem;">
+        <span class="dot"></span> Peta Layanan
+      </div>
+      <h2 style="margin-bottom:1rem;">Peta Cakupan Layanan</h2>
+      <p style="color:var(--neutral-500);max-width:580px;margin:0 auto;font-size:0.9375rem;">
+        Jelajahi cakupan layanan TPS 3R Sapuh Jagat di setiap wilayah. Lihat peta lengkap untuk informasi yang lebih detail.
+      </p>
+    </div>
+
+    <div class="reveal reveal-delay-1" style="position:relative;">
+      <div id="map-preview"></div>
+      <div class="map-timestamp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        Diperbarui Agustus 2026
+      </div>
+      <div class="map-overlay-legend">
+        <h4>Penanda</h4>
+        <div class="legend-item">
+          <div class="legend-circle legend-tps"></div>
+          Titik TPS 3R
+        </div>
+        <div class="legend-item">
+          <div class="legend-circle legend-zone"></div>
+          Zona Layanan
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:2rem;" class="reveal">
+      <a href="peta.html" class="btn btn-outline-brand">
+        Lihat Peta Lengkap
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATISTIK OPERASIONAL ========== -->
+<section class="section" style="background: #fafafa; border-top:1px solid var(--neutral-100);" id="capaian">
+  <div class="container">
+    <div class="flex justify-between items-end mb-8" style="flex-wrap:wrap;gap:1rem;">
+      <div class="reveal">
+        <div class="badge badge-brand" style="margin-bottom:0.75rem;">Periode: Agustus 2026</div>
+        <h2 style="margin-bottom:0.5rem;">Statistik Operasional</h2>
+        <p style="color:var(--neutral-500);">Kinerja pengelolaan sampah TPS 3R Sapuh Jagat bulan ini.</p>
+      </div>
+      <a href="statistik.html" class="reveal flex items-center gap-2" style="font-size:0.875rem;font-weight:600;color:var(--brand);">
+        Lihat laporan lengkap
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start;" class="stats-home-grid">
+      <!-- Bar Chart -->
+      <div class="chart-container reveal">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Tren Pengelolaan Sampah</div>
+            <div class="chart-subtitle" id="chart-subtitle">12 Bulan Terakhir (dalam Kg)</div>
+          </div>
+          <div class="chart-controls">
+            <div class="period-toggle">
+              <button class="period-btn" data-period="daily">Harian</button>
+              <button class="period-btn" data-period="weekly">Mingguan</button>
+              <button class="period-btn active" data-period="monthly">Bulanan</button>
+            </div>
+            <div class="pct-badge">
+              <span class="dot"></span>
+              <span class="pct-badge-val">73% Sampah Diolah</span>
+            </div>
+          </div>
+        </div>
+        <div style="height:300px;">
+          <canvas id="wasteChart"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="flex items-center gap-2">
+            <span class="legend-dot" style="background:#288C64;"></span>
+            Sampah masuk
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="legend-dot" style="background:#D21E1E;"></span>
+            Residu ke TPA
+          </div>
+          <span style="font-size:0.6875rem;color:var(--neutral-400);font-style:italic;">
+            Hover bar untuk detail
+          </span>
+        </div>
+      </div>
+
+      <!-- Stat Mini Cards 2x2 -->
+      <div class="grid grid-2" style="gap:1rem;align-content:start;">
+        <div class="stat-card reveal">
+          <div class="stat-card-label">Terangkut bulan ini</div>
+          <div>
+            <span class="stat-card-value" data-countup="47.200">47.200</span>
+            <div class="stat-card-sub">kg sampah diangkut</div>
+          </div>
+        </div>
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-card-label">Kompos diproduksi</div>
+          <div>
+            <span class="stat-card-value" data-countup="3.840">3.840</span>
+            <div class="stat-card-sub">kg kompos dihasilkan</div>
+          </div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-card-label">Nasabah bank sampah</div>
+          <div>
+            <span class="stat-card-value" data-countup="342">342</span>
+            <div class="stat-card-sub">nasabah aktif</div>
+          </div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-card-label">Nilai Transaksi</div>
+          <div>
+            <span class="stat-card-value" data-countup="Rp 8,4 jt">Rp 8,4 jt</span>
+            <div class="stat-card-sub">total transaksi bulan ini</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALERI CAROUSEL ========== -->
+<section class="section" style="background:rgba(250,250,250,0.6);border-top:1px solid rgba(229,229,229,0.6);" id="galeri">
+  <div class="container">
+    <div class="gallery-track-wrap">
+      <!-- Carousel Header -->
+      <div class="flex justify-between items-end mb-8" style="flex-wrap:wrap;gap:1.5rem;">
+        <div>
+          <div class="section-label reveal">
+            <span class="dot" style="animation:pulse 2s infinite;"></span>
+            Galeri
+          </div>
+          <h2 class="reveal reveal-delay-1" style="margin-bottom:0.75rem;">Dokumentasi Kegiatan</h2>
+          <p class="reveal reveal-delay-2" style="color:var(--neutral-500);max-width:480px;font-size:0.9375rem;line-height:1.7;">
+            Potret kegiatan pengelolaan sampah dan kebersamaan warga di lingkungan ISWARA.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 reveal">
+          <div class="carousel-dots" id="carousel-dots">
+            <!-- dots injected by JS -->
+          </div>
+          <div class="carousel-nav">
+            <button class="btn-carousel-left" aria-label="Geser kiri">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="btn-carousel-right" aria-label="Geser kanan">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track -->
+      <div class="gallery-track" id="gallery-track">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:2.5rem;" class="reveal">
+      <a href="galeri.html" class="btn btn-secondary btn-sm" style="font-size:0.9rem;padding:0.625rem 1.5rem;border-radius:12px;">
+        Lihat Semua Foto
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--brand)"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ARTIKEL TERBARU ========== -->
+<section class="section" style="border-top:1px solid rgba(229,229,229,0.6);" id="artikel">
+  <div class="container">
+    <div class="flex justify-between items-end mb-12" style="flex-wrap:wrap;gap:1.5rem;">
+      <div>
+        <div class="section-label reveal" style="background:var(--neutral-100);border:1px solid var(--neutral-200);">
+          <span class="dot"></span> Artikel
+        </div>
+        <h2 class="reveal reveal-delay-1" style="margin-bottom:0.75rem;">Artikel Terbaru</h2>
+        <p class="reveal reveal-delay-2" style="color:var(--neutral-500);max-width:480px;font-size:0.9375rem;">
+          Tips, kabar terbaru, dan cerita dari lapangan seputar pengelolaan sampah di lingkungan ISWARA.
+        </p>
+      </div>
+      <a href="artikel.html" class="btn btn-outline-brand btn-sm reveal">
+        Lihat Semua Artikel
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Featured (left) + 2+1 cards (right) -->
+    <div style="display:grid;grid-template-columns:5fr 7fr;gap:2rem;align-items:start;" class="article-home-grid">
+      <!-- Featured -->
+      <a href="artikel.html" class="reveal" style="display:block;height:100%;">
+        <div class="article-card" style="height:100%;">
+          <div class="article-card-img" style="aspect-ratio:16/10;">
+            <img src="/assets/images/galeri-asset/Image.webp" alt="5 Langkah Mudah Memilah Sampah" />
+            <span style="position:absolute;top:1rem;left:1rem;font-size:0.75rem;font-weight:600;color:var(--neutral-800);background:rgba(255,255,255,0.96);padding:4px 12px;border-radius:8px;box-shadow:var(--shadow-sm);">Tips & Panduan</span>
+          </div>
+          <div class="article-card-body" style="padding:1.5rem;">
+            <div class="article-meta">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              18 Juli 2026
+              <span>·</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              4 mnt baca
+            </div>
+            <h3 class="article-title" style="font-size:1.25rem;margin-bottom:0.75rem;">5 Langkah Mudah Memilah Sampah dari Rumah</h3>
+            <p class="article-excerpt" style="-webkit-line-clamp:4;">
+              Mulai dari dapur — begini cara memilah sampah organik dan anorganik tanpa ribet untuk mendukung gerakan Bali Resik. Langkah sederhana yang bisa dilakukan seluruh anggota keluarga mulai hari ini.
+            </p>
+            <div class="article-footer">
+              <span>Lihat Selengkapnya</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Secondary -->
+      <div class="flex flex-col gap-6 reveal reveal-delay-1">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" class="article-secondary-grid">
+          <a href="artikel.html" style="display:block;">
+            <div class="article-card">
+              <div class="article-card-img">
+                <img src="/assets/images/galeri-asset/Image-1.webp" alt="TPS 3R" />
+                <span class="article-cat-tag">Edukasi</span>
+              </div>
+              <div class="article-card-body" style="padding:1rem;">
+                <div class="article-meta">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                  12 Juli 2026
+                </div>
+                <h3 class="article-title" style="font-size:0.875rem;">TPS 3R: Kenapa Penting untuk Banjar Kita?</h3>
+                <p class="article-excerpt">Mengenal peran TPS 3R dalam mengurangi sampah yang berakhir di TPA setiap harinya.</p>
+                <div class="article-footer">
+                  <span>Lihat Selengkapnya</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a href="artikel.html" style="display:block;">
+            <div class="article-card">
+              <div class="article-card-img">
+                <img src="/assets/images/galeri-asset/Image-2.webp" alt="Cerita Lapangan" />
+                <span class="article-cat-tag">Cerita Lapangan</span>
+              </div>
+              <div class="article-card-body" style="padding:1rem;">
+                <div class="article-meta">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                  05 Juli 2026
+                </div>
+                <h3 class="article-title" style="font-size:0.875rem;">Cerita dari Lapangan: Sehari Bersama Petugas Pengangkut</h3>
+                <p class="article-excerpt">Mengikuti rute pengangkutan pagi hari dan tantangan yang dihadapi petugas kami.</p>
+                <div class="article-footer">
+                  <span>Lihat Selengkapnya</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Horizontal article card -->
+        <a href="artikel.html" style="display:block;">
+          <div class="article-card" style="flex-direction:row;">
+            <div class="article-card-img" style="width:200px;flex-shrink:0;aspect-ratio:auto;min-height:160px;">
+              <img src="/assets/images/galeri-asset/Image-3.webp" alt="4 Kebiasaan" style="height:100%;width:100%;object-fit:cover;" />
+              <span class="article-cat-tag">Tips & Panduan</span>
+            </div>
+            <div class="article-card-body" style="padding:1.25rem;">
+              <div class="article-meta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                28 Juni 2026
+              </div>
+              <h3 class="article-title">4 Kebiasaan Kecil untuk Mengurangi Sampah Plastik</h3>
+              <p class="article-excerpt">Perubahan sederhana sehari-hari — dari membawa kantong belanja sendiri hingga pemilahan wadah — yang berdampak besar bagi lingkungan sekitar kita.</p>
+              <div class="article-footer">
+                <span>Lihat Selengkapnya</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRANSPARANSI ========== -->
+<section class="section" style="border-top:1px solid var(--neutral-100);" id="transparansi">
+  <div class="container" style="text-align:center;">
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="reveal" style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:48px;height:48px;border-radius:50%;background:rgba(210,30,30,0.06);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;box-shadow:var(--shadow-sm);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 6s linear infinite;"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
+        </div>
+        <h2 style="margin-bottom:1rem;">Komitmen Transparansi</h2>
+        <p style="color:var(--neutral-500);line-height:1.8;margin-bottom:2.5rem;">
+          ISWARA berkomitmen untuk menyajikan transparansi pengelolaan sampah demi mewujudkan Bali Resik dan Gulingan Go-Green. Melalui pencatatan data timbulan sampah secara digital, masyarakat dan pemangku kebijakan adat serta dinas dapat bersama-sama memantau, mengevaluasi, dan menyelaraskan program lingkungan secara berkala.
+        </p>
+      </div>
+      <div class="transparency-grid reveal reveal-delay-1">
+        <div class="transparency-card">
+          <h4>Pencatatan Real-time</h4>
+          <p>Penyetoran dan pengangkutan dipantau secara digital dan transparan.</p>
+        </div>
+        <div class="transparency-card">
+          <h4>Keterlibatan Krama</h4>
+          <p>Melibatkan peran aktif Kelian Adat/Dinas di setiap Banjar.</p>
+        </div>
+        <div class="transparency-card">
+          <h4>Ekonomi Sirkular</h4>
+          <p>Setoran anorganik dikonversi menjadi saldo rupiah nasabah bank sampah.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="logo-wrap">
+          <img src="/assets/images/logo.png" alt="ISWARA Logo" />
+        </div>
+        <span class="footer-brand-name">Iswara</span>
+      </div>
+      <p class="footer-desc">Sistem Informasi & Operasional Pengelolaan Sampah TPS 3R Sapuh Jagat Desa Adat Gulingan, Mengwi, Badung. Mewujudkan Bali Resik & Lingkungan Asri Berkelanjutan.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/tps3r_sapuhjagat" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Navigasi</div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="peta.html">Peta Layanan</a>
+        <a href="statistik.html">Statistik</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="artikel.html">Artikel</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Kontak</div>
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>TPS 3R Sapuh Jagat, Br. Dalem, Desa Adat Gulingan, Kec. Mengwi, Kab. Badung, Bali</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>info@tps3r-sapuhjagat.id</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.54 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(0361) 123-4567</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 ISWARA — TPS 3R Sapuh Jagat Gulingan. Dibangun oleh Intercode.id
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+// ── MOCK DATA ──────────────────────────────────────────────────────────────
+const GALLERY_ITEMS = [
+  { id:1,  title:'Pemisahan Sampah Organik & Anorganik',   category:'Operasional TPS 3R',  date:'15 Juli 2026',    image:'/assets/images/galeri-asset/galeri_1.webp' },
+  { id:2,  title:'Proses Pencacahan Sampah Organik',        category:'Pengolahan Kompos',   date:'14 Juli 2026',    image:'/assets/images/galeri-asset/galeri_2.webp' },
+  { id:3,  title:'Sosialisasi Pemilahan Sampah Rumah Tangga', category:'Edukasi Warga',    date:'10 Juli 2026',    image:'/assets/images/galeri-asset/Image.webp' },
+  { id:4,  title:'Armada Pengangkutan Sampah Banjar',       category:'Logistik TPS 3R',    date:'08 Juli 2026',    image:'/assets/images/galeri-asset/Image-1.webp' },
+  { id:5,  title:'Penyetoran Sampah Anorganik Bank Sampah', category:'Bank Sampah',        date:'05 Juli 2026',    image:'/assets/images/galeri-asset/Image-2.webp' },
+  { id:6,  title:'Pengemasan Kompos Siap Pakai',            category:'Produk Olahan',      date:'01 Juli 2026',    image:'/assets/images/galeri-asset/Image-3.webp' },
+  { id:7,  title:'Gotong Royong Kebersihan Lingkungan',     category:'Kegiatan Warga',     date:'28 Juni 2026',    image:'/assets/images/galeri-asset/Image-4.webp' },
+  { id:8,  title:'Pengepakan Sampah Plastik Daur Ulang',   category:'Daur Ulang',         date:'24 Juni 2026',    image:'/assets/images/galeri-asset/Image-5.webp' },
+  { id:9,  title:'Monitoring & Evaluasi bersama Prajuru',  category:'Koordinasi Adat',    date:'20 Juni 2026',    image:'/assets/images/galeri-asset/Image-6.webp' },
+];
+
+const PERIOD_DATA = {
+  monthly: {
+    labels: ['Sep','Okt','Nov','Des','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt'],
+    incoming: [44500,46200,43800,47000,45600,48200,46800,49100,47500,50200,48700,47200],
+    residual: [12100,12500,11900,12800,12300,13000,12600,13200,12800,13500,13100,12700]
+  },
+  weekly: {
+    labels: ['Mg 1','Mg 2','Mg 3','Mg 4','Mg 5','Mg 6','Mg 7','Mg 8'],
+    incoming: [11200,11800,11500,12000,11700,12100,11900,12300],
+    residual: [3000,3200,3100,3250,3180,3270,3200,3350]
+  },
+  daily: {
+    labels: ['Sn','Sl','Rb','Km','Jm','Sb','Mg','Sn','Sl','Rb','Km','Jm','Sb','Mg'],
+    incoming: [1600,1750,1680,1720,1800,0,0,1640,1790,1710,1760,1820,0,0],
+    residual:  [430, 475, 455, 465, 490,0,0, 445, 485, 462, 478, 495,0,0]
+  }
+};
+
+// ── LEAFLET MAP ─────────────────────────────────────────────────────────────
+(function initMap() {
+  const map = L.map('map-preview', {
+    center: [-8.546, 115.1865],
+    zoom: 14,
+    scrollWheelZoom: false,
+    zoomControl: true
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+
+  // Service zone polygon (Desa Gulingan approximate boundary)
+  const zonePoly = [
+    [-8.538, 115.178], [-8.535, 115.190], [-8.540, 115.198],
+    [-8.548, 115.200], [-8.555, 115.194], [-8.558, 115.183],
+    [-8.553, 115.174], [-8.545, 115.172]
+  ];
+  L.polygon(zonePoly, {
+    color: 'white',
+    fillColor: '#288C64',
+    fillOpacity: 0.35,
+    weight: 2,
+    dashArray: '5, 5'
+  }).addTo(map);
+
+  // TPS marker
+  const tpsIcon = L.divIcon({
+    className: '',
+    html: `<div style="width:28px;height:28px;border-radius:50%;background:white;border:2.5px solid #D21E1E;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(210,30,30,0.3);">
+      <div style="width:10px;height:10px;border-radius:50%;background:#D21E1E;"></div>
+    </div>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+  });
+
+  L.marker([-8.546, 115.186], { icon: tpsIcon })
+    .addTo(map)
+    .bindPopup('<strong>TPS 3R Sapuh Jagat</strong><br>Br. Dalem, Desa Gulingan');
+})();
+
+// ── CHART.JS ────────────────────────────────────────────────────────────────
+const currentPeriod = { value: 'monthly' };
+const ctx = document.getElementById('wasteChart').getContext('2d');
+const wasteChart = new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: PERIOD_DATA.monthly.labels,
+    datasets: [
+      {
+        label: 'Sampah Masuk',
+        data: PERIOD_DATA.monthly.incoming,
+        backgroundColor: '#288C64',
+        borderRadius: 4,
+        maxBarThickness: 26
+      },
+      {
+        label: 'Residu ke TPA',
+        data: PERIOD_DATA.monthly.residual,
+        backgroundColor: '#D21E1E',
+        borderRadius: 4,
+        maxBarThickness: 26
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'white',
+        titleColor: '#737373',
+        bodyColor: '#171717',
+        borderColor: '#E5E5E5',
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 10,
+        callbacks: {
+          label(ctx) {
+            const kg = ctx.parsed.y.toLocaleString('id-ID') + ' kg';
+            return ' ' + ctx.dataset.label + ': ' + kg;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { font: { size: 11 }, color: '#9ca3af' },
+        border: { display: false }
+      },
+      y: {
+        grid: { color: '#f0f0f0' },
+        ticks: {
+          font: { size: 10 }, color: '#9ca3af',
+          callback: v => v >= 1000 ? (v/1000).toFixed(0) + 'k' : v
+        },
+        border: { display: false }
+      }
+    }
+  }
+});
+
+initPeriodToggle(wasteChart, PERIOD_DATA, currentPeriod);
+
+// ── GALLERY CAROUSEL ────────────────────────────────────────────────────────
+(function buildCarousel() {
+  const track = document.getElementById('gallery-track');
+  const dotsContainer = document.getElementById('carousel-dots');
+  const allItems = [...GALLERY_ITEMS, ...GALLERY_ITEMS, ...GALLERY_ITEMS];
+
+  track.innerHTML = allItems.map((item, idx) => `
+    <div class="gallery-card">
+      <div class="gallery-img-wrap">
+        <img src="${item.image}" alt="${item.title}" loading="${idx < 6 ? 'eager' : 'lazy'}" onerror="this.style.display='none'" />
+        <div class="gallery-img-overlay">
+          <span class="gallery-date-tag">${item.date}</span>
+        </div>
+        <span class="gallery-cat-tag">${item.category}</span>
+      </div>
+      <div class="gallery-card-body">
+        <h3 class="gallery-card-title">${item.title}</h3>
+        <div class="gallery-see-more">
+          Lihat Detail
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  dotsContainer.innerHTML = GALLERY_ITEMS.map((_, i) =>
+    `<button class="carousel-dot${i===0?' active':''}" aria-label="Slide ${i+1}"></button>`
+  ).join('');
+
+  initCarousel('gallery-track', GALLERY_ITEMS);
+})();
+</script>
+
+<style>
+@media (max-width: 1024px) {
+  .stats-home-grid { grid-template-columns: 1fr !important; }
+  .article-home-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 768px) {
+  .article-secondary-grid { grid-template-columns: 1fr !important; }
+  .article-card[style*="flex-direction:row"] { flex-direction: column !important; }
+  .article-card[style*="flex-direction:row"] .article-card-img { width: 100% !important; aspect-ratio: 16/10 !important; min-height: auto !important; }
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(0.8)} }
+</style>
+</body>
+</html>

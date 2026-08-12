@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel — ISWARA | TPS 3R Sapuh Jagat</title>
+  <meta name="description" content="Artikel, tips, dan cerita lapangan seputar pengelolaan sampah dari TPS 3R Sapuh Jagat." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .article-featured-layout {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 3rem;
+    }
+    .article-featured-card {
+      background: white;
+      border: 1px solid rgba(229,229,229,0.9);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .article-featured-card:hover { box-shadow: var(--shadow-md); border-color: rgba(210,30,30,0.25); }
+    .article-featured-img { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--neutral-100); }
+    .article-featured-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .article-featured-card:hover .article-featured-img img { transform: scale(1.04); }
+    .article-featured-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+    @media (max-width: 1024px) {
+      .article-featured-layout { grid-template-columns: 1fr; }
+      .article-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .article-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-inner white-solid">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo-wrap">
+        <img src="/assets/images/logo.png" alt="ISWARA Logo" />
+      </div>
+      <span class="nav-brand-name">ISWARA</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link">Statistik</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="artikel.html" class="nav-link active">Artikel</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn-login">
+        Login
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+      </a>
+    </div>
+    <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="peta.html" class="nav-link">Peta Layanan</a>
+      <a href="statistik.html" class="nav-link">Statistik</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="artikel.html" class="nav-link active">Artikel</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-hero">
+  <div class="container">
+    <div class="reveal">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;background:var(--neutral-100);border:1px solid var(--neutral-200);border-radius:9999px;font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--neutral-600);margin-bottom:1rem;">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--brand);"></span>
+        Artikel
+      </div>
+    </div>
+    <h1 class="reveal reveal-delay-1" style="margin-bottom:0.75rem;">Artikel Terbaru</h1>
+    <p class="reveal reveal-delay-2" style="color:var(--neutral-500);max-width:560px;margin:0 auto;">
+      Tips, kabar terbaru, dan cerita dari lapangan seputar pengelolaan sampah di lingkungan ISWARA.
+    </p>
+  </div>
+</div>
+
+<!-- ========== FILTER & SEARCH ========== -->
+<section style="background:white;border-bottom:1px solid var(--neutral-100);padding:1.25rem 0;position:sticky;top:0;z-index:90;box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div class="gallery-filter-bar">
+        <button class="filter-btn active" data-cat="Semua">Semua</button>
+        <button class="filter-btn" data-cat="Tips & Panduan">Tips & Panduan</button>
+        <button class="filter-btn" data-cat="Edukasi">Edukasi</button>
+        <button class="filter-btn" data-cat="Cerita Lapangan">Cerita Lapangan</button>
+        <button class="filter-btn" data-cat="Lingkungan">Lingkungan</button>
+      </div>
+      <div class="search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="article-search" placeholder="Cari artikel..." />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED ARTICLE ========== -->
+<section style="padding: 3.5rem 0 2rem;">
+  <div class="container">
+    <div class="section-label reveal" style="margin-bottom:1.5rem;">
+      <span class="dot"></span> Artikel Pilihan
+    </div>
+    <div class="article-featured-layout reveal">
+      <a href="#" style="display:block;height:100%;">
+        <div class="article-featured-card">
+          <div class="article-featured-img">
+            <img src="/assets/images/galeri-asset/Image.webp" alt="5 Langkah Mudah Memilah Sampah dari Rumah" />
+            <div style="position:absolute;top:1rem;left:1rem;">
+              <span style="font-size:0.75rem;font-weight:600;color:var(--neutral-800);background:rgba(255,255,255,0.96);padding:5px 14px;border-radius:8px;box-shadow:var(--shadow-sm);">Tips & Panduan</span>
+            </div>
+          </div>
+          <div class="article-featured-body">
+            <div class="article-meta" style="margin-bottom:0.875rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              18 Juli 2026
+              <span>·</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              4 mnt baca
+            </div>
+            <h2 style="font-size:1.4rem;font-weight:800;color:var(--neutral-900);margin-bottom:0.875rem;line-height:1.3;transition:color 0.2s;">
+              5 Langkah Mudah Memilah Sampah dari Rumah
+            </h2>
+            <p style="color:var(--neutral-500);font-size:0.9375rem;line-height:1.7;flex:1;margin-bottom:1.25rem;">
+              Mulai dari dapur — begini cara memilah sampah organik dan anorganik tanpa ribet untuk mendukung gerakan Bali Resik. Langkah sederhana yang bisa dilakukan seluruh anggota keluarga mulai hari ini juga.
+            </p>
+            <div class="article-footer">
+              <span>Lihat Selengkapnya</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Right: 2 cards stacked -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+        <a href="#" style="display:block;">
+          <div style="display:flex;background:white;border:1px solid rgba(229,229,229,0.9);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:all 0.3s;" class="article-card-h">
+            <div style="width:200px;flex-shrink:0;overflow:hidden;background:var(--neutral-100);">
+              <img src="/assets/images/galeri-asset/Image-1.webp" alt="TPS 3R" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;" />
+            </div>
+            <div style="padding:1.25rem;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="display:flex;align-items:center;gap:0.625rem;margin-bottom:0.625rem;">
+                  <span class="article-cat-tag" style="position:static;font-size:0.6875rem;font-weight:600;color:var(--green);background:#EEF7F3;border:1px solid #D0EAE0;padding:3px 10px;border-radius:6px;">Edukasi</span>
+                  <span style="font-size:0.75rem;color:var(--neutral-400);">12 Juli 2026</span>
+                </div>
+                <h3 style="font-size:1rem;font-weight:700;color:var(--neutral-900);margin-bottom:0.5rem;line-height:1.4;">TPS 3R: Kenapa Penting untuk Banjar Kita?</h3>
+                <p style="font-size:0.8125rem;color:var(--neutral-500);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Mengenal peran TPS 3R dalam mengurangi sampah yang berakhir di TPA setiap harinya.</p>
+              </div>
+              <div class="article-footer">
+                <span>Lihat Selengkapnya</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+          </div>
+        </a>
+        <a href="#" style="display:block;">
+          <div style="display:flex;background:white;border:1px solid rgba(229,229,229,0.9);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:all 0.3s;">
+            <div style="width:200px;flex-shrink:0;overflow:hidden;background:var(--neutral-100);">
+              <img src="/assets/images/galeri-asset/Image-2.webp" alt="Cerita Lapangan" style="width:100%;height:100%;object-fit:cover;transition:transform 0.5s;" />
+            </div>
+            <div style="padding:1.25rem;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="display:flex;align-items:center;gap:0.625rem;margin-bottom:0.625rem;">
+                  <span class="article-cat-tag" style="position:static;font-size:0.6875rem;font-weight:600;color:var(--green);background:#EEF7F3;border:1px solid #D0EAE0;padding:3px 10px;border-radius:6px;">Cerita Lapangan</span>
+                  <span style="font-size:0.75rem;color:var(--neutral-400);">05 Juli 2026</span>
+                </div>
+                <h3 style="font-size:1rem;font-weight:700;color:var(--neutral-900);margin-bottom:0.5rem;line-height:1.4;">Cerita dari Lapangan: Sehari Bersama Petugas Pengangkut</h3>
+                <p style="font-size:0.8125rem;color:var(--neutral-500);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Mengikuti rute pengangkutan pagi hari dan tantangan yang dihadapi petugas di Desa Gulingan.</p>
+              </div>
+              <div class="article-footer">
+                <span>Lihat Selengkapnya</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== ALL ARTICLES (Filterable) ========== -->
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <div class="section-label reveal" style="margin-bottom:2rem;">
+      <span class="dot"></span> Semua Artikel
+    </div>
+    <div id="article-container" class="article-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="logo-wrap"><img src="/assets/images/logo.png" alt="ISWARA Logo" /></div>
+        <span class="footer-brand-name">Iswara</span>
+      </div>
+      <p class="footer-desc">Sistem Informasi & Operasional Pengelolaan Sampah TPS 3R Sapuh Jagat Desa Adat Gulingan, Mengwi, Badung.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Navigasi</div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="peta.html">Peta Layanan</a>
+        <a href="statistik.html">Statistik</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="artikel.html">Artikel</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Kontak</div>
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Br. Dalem, Desa Adat Gulingan, Mengwi, Badung, Bali</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>info@tps3r-sapuhjagat.id</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 ISWARA — TPS 3R Sapuh Jagat Gulingan. Dibangun oleh Intercode.id</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const ARTICLES = [
+  {
+    id:1, category:'Tips & Panduan', date:'18 Juli 2026', readTime:'4 mnt baca',
+    title:'5 Langkah Mudah Memilah Sampah dari Rumah',
+    excerpt:'Mulai dari dapur — begini cara memilah sampah organik dan anorganik tanpa ribet untuk mendukung gerakan Bali Resik.',
+    image:'/assets/images/galeri-asset/Image.webp'
+  },
+  {
+    id:2, category:'Edukasi', date:'12 Juli 2026', readTime:'3 mnt baca',
+    title:'TPS 3R: Kenapa Penting untuk Banjar Kita?',
+    excerpt:'Mengenal peran TPS 3R dalam mengurangi sampah yang berakhir di TPA dan manfaatnya bagi lingkungan banjar setiap harinya.',
+    image:'/assets/images/galeri-asset/Image-1.webp'
+  },
+  {
+    id:3, category:'Cerita Lapangan', date:'05 Juli 2026', readTime:'5 mnt baca',
+    title:'Cerita dari Lapangan: Sehari Bersama Petugas Pengangkut',
+    excerpt:'Mengikuti rute pengangkutan pagi hari dan tantangan yang dihadapi petugas kami di Desa Gulingan dari pukul 05.30 pagi.',
+    image:'/assets/images/galeri-asset/Image-2.webp'
+  },
+  {
+    id:4, category:'Tips & Panduan', date:'28 Juni 2026', readTime:'3 mnt baca',
+    title:'4 Kebiasaan Kecil untuk Mengurangi Sampah Plastik',
+    excerpt:'Perubahan sederhana sehari-hari — dari membawa kantong belanja sendiri hingga pemilahan wadah — yang berdampak besar bagi lingkungan.',
+    image:'/assets/images/galeri-asset/Image-3.webp'
+  },
+  {
+    id:5, category:'Lingkungan', date:'20 Juni 2026', readTime:'6 mnt baca',
+    title:'Bank Sampah Digital: Cara Baru Kelola Anorganik',
+    excerpt:'Dengan ISWARA, warga kini bisa menyetorkan sampah anorganik dan langsung memantau saldo tabungan mereka secara digital.',
+    image:'/assets/images/galeri-asset/Image-4.webp'
+  },
+  {
+    id:6, category:'Edukasi', date:'10 Juni 2026', readTime:'4 mnt baca',
+    title:'Kompos dari Dapur ke Ladang: Manfaat Nyata bagi Petani',
+    excerpt:'Kompos organik hasil olahan TPS 3R Sapuh Jagat telah membantu puluhan petani di Gulingan meningkatkan hasil panen mereka.',
+    image:'/assets/images/galeri-asset/Image-5.webp'
+  },
+  {
+    id:7, category:'Cerita Lapangan', date:'01 Juni 2026', readTime:'4 mnt baca',
+    title:'Gotong Royong Digital: Ketika Krama Bersatu Jaga Lingkungan',
+    excerpt:'Aksi bersih-bersih besar di seluruh banjar Gulingan yang dikoordinasikan secara digital melalui platform ISWARA.',
+    image:'/assets/images/galeri-asset/Image-6.webp'
+  },
+  {
+    id:8, category:'Lingkungan', date:'22 Mei 2026', readTime:'5 mnt baca',
+    title:'Gulingan Go-Green: Target Pengurangan TPA 80% di 2027',
+    excerpt:'Ambisi besar desa adat Gulingan untuk mengurangi sampah yang berakhir di tempat pemrosesan akhir hingga 80% pada akhir 2027.',
+    image:'/assets/images/galeri-asset/galeri_1.webp'
+  },
+  {
+    id:9, category:'Tips & Panduan', date:'14 Mei 2026', readTime:'2 mnt baca',
+    title:'Jadwal Pengangkutan Sampah: Pastikan Kantong Sudah Siap!',
+    excerpt:'Cek jadwal pengangkutan untuk banjar Anda dan pastikan tempat sampah sudah terpilah sebelum petugas datang.',
+    image:'/assets/images/galeri-asset/galeri_2.webp'
+  },
+];
+
+initArticleFilter(ARTICLES);
+</script>
+
+<style>
+.article-card-h:hover { box-shadow: var(--shadow-md); border-color: rgba(210,30,30,0.25) !important; }
+.article-card-h:hover img { transform: scale(1.04); }
+@media (max-width: 768px) {
+  .article-card-h { flex-direction: column !important; }
+  .article-card-h > div:first-child { width: 100% !important; aspect-ratio: 16/10; height: auto !important; }
+}
+</style>
+</body>
+</html>
